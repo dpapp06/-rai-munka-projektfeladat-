@@ -22,16 +22,16 @@ class Oldal_PD:
         elem = self.leves.find("title")
         if elem is None:
             return "Nincs cím"
-        return tisztit_szoveg_XY(elem.get_text())
+        return tisztit_szoveg_PD(elem.get_text())
 
     def cimsorok(self):
         elemek = self.leves.find_all(["h1", "h2", "h3"])
-        return [tisztit_szoveg_XY(elem.get_text()) for elem in elemek]
+        return [tisztit_szoveg_PD(elem.get_text()) for elem in elemek]
 
     def linkek(self):
         eredmeny = []
         for elem in self.leves.select("a[href]"):
-            szoveg = tisztit_szoveg_XY(elem.get_text()) or "(nincs szöveg)"
+            szoveg = tisztit_szoveg_PD(elem.get_text()) or "(nincs szöveg)"
             eredmeny.append((szoveg, urljoin(self.url, elem["href"])))
         return eredmeny
 
